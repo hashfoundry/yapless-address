@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>yapless</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1b1f27; --muted: #6b7482; --paper: #fff; --accent: #2454c8; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #e6e9ef; --muted: #98a1b0; --paper: #14171c; --accent: #7aa2ff; } }
+  body { font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); margin: 0;
+         min-height: 100vh; display: grid; place-items: center; }
+  main { max-width: 420px; padding: 24px; text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 6px 0; color: var(--muted); }
+  a.go { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 8px;
+         background: var(--accent); color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="state">Ищу сервис…</h1>
+  <p id="detail"></p>
+  <p><a class="go" id="go" hidden>Открыть</a></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const when = (ts) => ts ? new Date(ts * 1000).toLocaleString("ru-RU") : "";
+  async function look() {
+    let address;
+    try {
+      const answer = await fetch(`address.json?t=${Date.now()}`, { cache: "no-store" });
+      address = await answer.json();
+    } catch (e) {
+      $("state").textContent = "Не удалось прочитать адрес сервиса";
+      $("detail").textContent = String(e);
+      return setTimeout(look, 15000);
+    }
+    if (address.state === "running" && address.url) {
+      const page = address.url.replace(/\/$/, "") + "/v1/";
+      $("state").textContent = "Сервис работает";
+      $("detail").textContent = `Запущен ${when(address.updated_at)}. Открываю…`;
+      $("go").href = page;
+      $("go").hidden = false;
+      setTimeout(() => { location.href = page; }, 1500);
+    } else if (address.state === "starting") {
+      $("state").textContent = "Сервис запускается";
+      $("detail").textContent = `С ${when(address.updated_at)}. Страница обновится сама.`;
+      setTimeout(look, 10000);
+    } else {
+      $("state").textContent = "Сервис выключен";
+      $("detail").textContent = address.updated_at ? `Выключен ${when(address.updated_at)}.` : "";
+      setTimeout(look, 30000);
+    }
+  }
+  look();
+</script>
+</body>
+</html>
