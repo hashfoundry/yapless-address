@@ -2,7 +2,7 @@
   "schema_version": 1,
   "state": "stopped",
   "url": null,
-  "updated_at": 1796654465.5,
-  "boot_id": "write-check",
+  "updated_at": 1796654467.5,
+  "boot_id": null,
   "region": null
 }
