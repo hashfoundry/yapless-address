@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "state": "starting",
+  "state": "running",
   "url": "https://qi2egx22xwsnzr-8000.proxy.runpod.net",
-  "updated_at": 1796759142.0,
-  "boot_id": null,
+  "updated_at": 1796759466.7,
+  "boot_id": "03b14bdde2f9",
   "region": null
 }
