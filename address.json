@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "state": "running",
-  "url": "https://9hn2eno9m3nhbt-8000.proxy.runpod.net",
-  "updated_at": 1796730878.4,
-  "boot_id": "f281eb42dd12",
+  "state": "stopped",
+  "url": null,
+  "updated_at": 1796731206.9,
+  "boot_id": null,
   "region": null
 }
