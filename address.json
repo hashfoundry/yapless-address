@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "state": "starting",
+  "state": "running",
   "url": "https://ml099va4k4lnuz-8000.proxy.runpod.net",
-  "updated_at": 1796735908.5,
-  "boot_id": null,
+  "updated_at": 1796736012.9,
+  "boot_id": "1028fc50dbd1",
   "region": null
 }
