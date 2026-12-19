@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "state": "starting",
+  "state": "running",
   "url": "https://yapless.hashfoundry.tech:35109",
-  "updated_at": 1797688813.0,
-  "boot_id": null,
+  "updated_at": 1797688911.3,
+  "boot_id": "2aa4cab3002f",
   "region": null
 }
